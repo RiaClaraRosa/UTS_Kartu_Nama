@@ -58,13 +58,7 @@ fun BusinessCard() {
                 .clip(RoundedCornerShape(20.dp))
                 .shadow(12.dp, RoundedCornerShape(20.dp))
         ) {
-            // ✅ Gambar Background
-            Image(
-                painter = painterResource(id = R.drawable.profil), // nama file harus cocok
-                contentDescription = "Profil",
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize()
-            )
+
 
             // 🔲 Overlay gelap biar teks kelihatan
             Box(
