@@ -26,7 +26,7 @@ class MainActivity : ComponentActivity() {
             MaterialTheme {
                 Surface(
                     modifier = Modifier.fillMaxSize(),
-                    color = Color(0xF3EDC8)
+                    color = Color(0xFFDDE6D5)
                 ) {
                     BusinessCard()
                 }
@@ -37,37 +37,41 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun BusinessCard() {
-    val backgroundColor = Color(0xFFF3EDC8)
-    val primaryTextColor = Color(0xFF2C3E50)
-    val secondaryTextColor = Color(0xFF7D0A0A)
-    val logoBackground = Color(0x6A9C89)
-    val iconColor = Color(0xFF2C3E50)
+    val backgroundColor = Color(0xFFDDE6D5)
+    val primaryTextColor = Color(0xFF000000)
+    val secondaryTextColor = Color(0xFF006E3C)
+    val logoBackground = Color(0xFF073042)
+    val iconColor = Color(0xFF006E3C)
 
     Box(
         modifier = Modifier
             .fillMaxSize()
             .background(backgroundColor)
     ) {
+        // Bagian Tengah
         Column(
             modifier = Modifier.align(Alignment.Center),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
+
             Text(
                 text = "John Smith",
                 fontSize = 40.sp,
                 fontWeight = FontWeight.Bold,
-                color = primaryTextColor,
+                color = primaryTextColor, // 🖤 Nama hitam
                 modifier = Modifier.padding(top = 16.dp)
             )
 
             Text(
                 text = "Graphic Designer",
                 fontSize = 20.sp,
-                color = secondaryTextColor,
+                color = secondaryTextColor, // 💚 Hijau Android
                 fontWeight = FontWeight.SemiBold
             )
+
         }
 
+        // Bagian Kontak di Bawah
         Column(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
@@ -75,15 +79,35 @@ fun BusinessCard() {
             verticalArrangement = Arrangement.spacedBy(8.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            ContactItem(icon = Icons.Default.Phone, text = "+123 456 7890", iconColor = iconColor, textColor = primaryTextColor)
-            ContactItem(icon = Icons.Default.Share, text = "@ThinkCompany", iconColor = iconColor, textColor = primaryTextColor)
-            ContactItem(icon = Icons.Default.Email, text = "JohnSmithGD@gmail.com", iconColor = iconColor, textColor = primaryTextColor)
+            ContactItem(
+                icon = Icons.Default.Phone,
+                text = "+123 456 7890",
+                iconColor = iconColor,
+                textColor = Color.Black
+            )
+            ContactItem(
+                icon = Icons.Default.Share,
+                text = "@ThinkCompany",
+                iconColor = iconColor,
+                textColor = Color.Black
+            )
+            ContactItem(
+                icon = Icons.Default.Email,
+                text = "JohnSmithGD@gmail.com",
+                iconColor = iconColor,
+                textColor = Color.Black
+            )
         }
     }
 }
 
 @Composable
-fun ContactItem(icon: androidx.compose.ui.graphics.vector.ImageVector, text: String, iconColor: Color, textColor: Color) {
+fun ContactItem(
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    text: String,
+    iconColor: Color,
+    textColor: Color
+) {
     Row(
         verticalAlignment = Alignment.CenterVertically
     ) {
