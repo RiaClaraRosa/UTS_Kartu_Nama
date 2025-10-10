@@ -3,10 +3,8 @@ package com.example.kartu_nama
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-//import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
-//import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Phone
@@ -16,11 +14,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-//import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -39,23 +37,21 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun BusinessCard() {
-    val backgroundColor = Color(0xFFF3EDC8)  // Background utama
-    val primaryTextColor = Color(0xFF2C3E50) // Teks utama
-    val secondaryTextColor = Color(0xFF7D0A0A) // Teks profesi
-    val logoBackground = Color(0x6A9C89)   // Background logo
-    val iconColor = Color(0xFF2C3E50)        // Warna ikon kontak
+    val backgroundColor = Color(0xFFF3EDC8)
+    val primaryTextColor = Color(0xFF2C3E50)
+    val secondaryTextColor = Color(0xFF7D0A0A)
+    val logoBackground = Color(0x6A9C89) // ❌ ERROR: hex salah (harus 0xFF6A9C89)
+    val iconColor = Color(0xFF2C3E50)
 
     Box(
         modifier = Modifier
             .fillMaxSize()
             .background(backgroundColor)
     ) {
-        // Bagian Tengah
         Column(
             modifier = Modifier.align(Alignment.Center),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-
             Text(
                 text = "John Smith",
                 fontSize = 40.sp,
@@ -72,7 +68,6 @@ fun BusinessCard() {
             )
         }
 
-        // Bagian Kontak di Bawah
         Column(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
