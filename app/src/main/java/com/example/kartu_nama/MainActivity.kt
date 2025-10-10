@@ -40,7 +40,7 @@ fun BusinessCard() {
     val backgroundColor = Color(0xFFF3EDC8)
     val primaryTextColor = Color(0xFF2C3E50)
     val secondaryTextColor = Color(0xFF7D0A0A)
-    val logoBackground = Color(0x6A9C89) // ❌ ERROR: hex salah (harus 0xFF6A9C89)
+    val logoBackground = Color(0x6A9C89)
     val iconColor = Color(0xFF2C3E50)
 
     Box(
