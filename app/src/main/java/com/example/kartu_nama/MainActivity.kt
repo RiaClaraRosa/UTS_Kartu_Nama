@@ -6,7 +6,6 @@ import androidx.activity.compose.setContent
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Phone
@@ -15,15 +14,15 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.kartu_nama.R
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -32,7 +31,7 @@ class MainActivity : ComponentActivity() {
             MaterialTheme {
                 Surface(
                     modifier = Modifier.fillMaxSize(),
-                    color = Color(0xFFDDE6D5)
+                    color = Color(0xFFDDE6D5) // 🎨 Latar hijau muda lembut
                 ) {
                     BusinessCard()
                 }
@@ -43,74 +42,102 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun BusinessCard() {
+    val backgroundColor = Color(0xFFDDE6D5)
+    val primaryTextColor = Color(0xFF000000)
+    val secondaryTextColor = Color(0xFF006E3C)
+    val iconColor = Color(0xFF006E3C)
+
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFFDDE6D5))
-            .padding(16.dp)
+            .background(backgroundColor)
     ) {
-        // 🖼 Kartu Nama dengan Gambar Background
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(250.dp)
-                .align(Alignment.Center)
-                .clip(RoundedCornerShape(20.dp))
-                .shadow(12.dp, RoundedCornerShape(20.dp))
+        // Bagian Tengah
+        Column(
+            modifier = Modifier.align(Alignment.Center),
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
-
-
-            // 🔲 Overlay gelap biar teks kelihatan
+            // 🔳 Box untuk foto/gambar
             Box(
                 modifier = Modifier
-                    .fillMaxSize()
-                    .background(Color.Black.copy(alpha = 0.4f))
-            )
-
-            // ✍️ Teks di atas gambar
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(16.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center
+                    .size(180.dp)
             ) {
-                Text(
-                    text = "John Smith",
-                    fontSize = 32.sp,
-                    color = Color.White,
-                    fontWeight = FontWeight.Bold
-                )
-                Spacer(modifier = Modifier.height(8.dp))
-                Text(
-                    text = "Graphic Designer",
-                    fontSize = 18.sp,
-                    color = Color.White
+                Image(
+                    painter = painterResource(id = R.drawable.android_logo),
+                    contentDescription = "Foto Profil",
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.fillMaxSize()
                 )
             }
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+
+            // Nama tanpa garis bawah
+            Text(
+                text = "John Smith",
+                fontSize = 40.sp,
+                fontWeight = FontWeight.Bold,
+                color = primaryTextColor,
+                textDecoration = TextDecoration.None,
+                modifier = Modifier.padding(top = 16.dp)
+            )
+
+            Text(
+                text = "Graphic Designer",
+                fontSize = 20.sp,
+                color = secondaryTextColor,
+                fontWeight = FontWeight.SemiBold,
+                textDecoration = TextDecoration.None
+            )
         }
 
-        // 📞 Kontak di bawah
+        // Bagian Kontak di bawah
         Column(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
-                .padding(bottom = 40.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
+                .padding(bottom = 50.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            ContactItem(Icons.Default.Phone, "+123 456 7890")
-            ContactItem(Icons.Default.Share, "@ThinkCompany")
-            ContactItem(Icons.Default.Email, "JohnSmithGD@gmail.com")
+            ContactItem(
+                icon = Icons.Default.Phone,
+                text = "+123 456 7890",
+                iconColor = iconColor,
+                textColor = Color.Black
+            )
+            ContactItem(
+                icon = Icons.Default.Share,
+                text = "@ThinkCompany",
+                iconColor = iconColor,
+                textColor = Color.Black
+            )
+            ContactItem(
+                icon = Icons.Default.Email,
+                text = "JohnSmithGD@gmail.com",
+                iconColor = iconColor,
+                textColor = Color.Black
+            )
         }
     }
 }
 
 @Composable
-fun ContactItem(icon: androidx.compose.ui.graphics.vector.ImageVector, text: String) {
+fun ContactItem(
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    text: String,
+    iconColor: Color,
+    textColor: Color
+) {
     Row(verticalAlignment = Alignment.CenterVertically) {
-        Icon(icon, contentDescription = null, tint = Color(0xFF006E3C))
+        Icon(icon, contentDescription = null, tint = iconColor)
         Spacer(modifier = Modifier.width(12.dp))
-        Text(text = text, fontSize = 14.sp, color = Color.Black)
+        Text(
+            text = text,
+            fontSize = 14.sp,
+            color = textColor,
+            textDecoration = TextDecoration.None
+        )
     }
 }
 
