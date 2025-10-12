@@ -113,9 +113,12 @@ fun BusinessCard() {
             )
             ContactItem(
                 icon = Icons.Default.Email,
-                text = "JohnSmithGD@gmail.com",
-                iconColor iconcolor
-            )
+
+                    text = "JohnSmithGD@gmail.com",
+                    iconColor = iconColor,
+                    textColor = Color.Black
+
+                    )
         }
     }
 }
