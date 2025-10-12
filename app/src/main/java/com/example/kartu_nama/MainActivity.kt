@@ -125,7 +125,7 @@ fun BusinessCard() {
 
 @Composable
 fun ContactItem(
-    icon: androidx.compose.ui.graphics.vector.ImageVector,
+
     text: String,
     iconColor: Color,
     textColor: Color
