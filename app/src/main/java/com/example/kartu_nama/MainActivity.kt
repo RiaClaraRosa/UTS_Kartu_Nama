@@ -91,13 +91,13 @@ fun BusinessCard() {
             )
         }
 
-        // Bagian Kontak di bawah
+        // Kontak di bawah
         Column(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .padding(bottom = 50.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
+            horizontalAlignment =
         ) {
             ContactItem(
                 icon = Icons.Default.Phone,
