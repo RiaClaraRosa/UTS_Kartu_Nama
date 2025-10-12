@@ -97,7 +97,7 @@ fun BusinessCard() {
                 .align(Alignment.BottomCenter)
                 .padding(bottom = 50.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
-            horizontalAlignment =
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
             ContactItem(
                 icon = Icons.Default.Phone,
